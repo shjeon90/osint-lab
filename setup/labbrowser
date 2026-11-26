@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+LAB=/opt/osint-lab
+export PLAYWRIGHT_BROWSERS_PATH=$LAB/pw-browsers
+EXE=$($LAB/venv/bin/python -c "from playwright.sync_api import sync_playwright as s
+p=s().start(); print(p.chromium.executable_path); p.stop()")
+# 격리된 VM 안에서 .example 만 접속하므로 Ubuntu 24.04 의 사용자 네임스페이스 제한을 피하려고 --no-sandbox 를 쓴다
+exec "$EXE" --user-data-dir="$HOME/.labbrowser" --no-first-run --no-default-browser-check --no-sandbox --test-type \
+  --no-proxy-server --host-resolver-rules="MAP * ~NOTFOUND , EXCLUDE *.example" \
+  "${1:-https://shodan.example/}"

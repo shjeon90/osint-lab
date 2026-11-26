@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -e
+[ -d ~/lab ] && mv ~/lab ~/lab.bak-$(date +%H%M%S)
+cp -r /opt/osint-lab/student-pristine ~/lab
+echo "~/lab restored. Previous folder kept as ~/lab.bak-*"

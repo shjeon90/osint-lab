@@ -1,0 +1,7 @@
+body{font-family:"Noto Sans KR",sans-serif;background:#eef1f5;margin:0}
+.box{width:340px;margin:80px auto;background:#fff;border:1px solid #c9d1dc;padding:28px;text-align:center}
+h1{font-size:20px;color:#003d82}
+.notice{font-size:13px;color:#a00}
+label{display:block;text-align:left;font-size:13px;margin:10px 0}
+input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #aab4c2}
+button{width:100%;padding:10px;background:#003d82;color:#fff;border:0;margin-top:12px}
